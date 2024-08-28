@@ -1,0 +1,20 @@
+# Template file for 'midieditor'
+pkgname=midieditor
+version=3.3.2
+revision=1
+build_style=qmake
+#configure_args=""
+#make_build_args=""
+#make_install_args=""
+#conf_files=""
+#make_dirs="/var/log/dir 0755 root root"
+hostmakedepends="qt5-host-tools qt5-qmake"
+makedepends=""
+depends="alsa-lib gst-libav gst-plugins-base1 gst-plugins-good1 gst-plugins-good1-qt5 gst-plugins-ugly1 gstreamer-vaapi gstreamer1 libgcc libstdc qt5-core qt5-gui qt5-multimedia qt5-network qt5-widgets qt5-xml"
+short_desc="Provides an interface to edit, record, and play Midi data"
+maintainer="The Big Kuks <skykuker@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="midieditor.org"
+#changelog=""
+distfiles="https://github.com/markusschwenk/midieditor/archive/refs/tags/3.3.2.tar.gz"
+checksum=5d6e65b336bbaa4a7fd1321c14ff8f3fd506231f392fbce5b605bf051d86816f

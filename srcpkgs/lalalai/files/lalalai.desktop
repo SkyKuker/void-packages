@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Lalal.ai
+GenericName=Lalal.ai
+Comment=Lalal.ai desktop application
+Exec=lalalai
+Terminal=false
+Type=Application
+Icon=lalalai.png
+Categories=Network;Qt;
+StartupWMClass=Lalal.ai

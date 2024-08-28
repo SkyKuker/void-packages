@@ -1,0 +1,18 @@
+# Template file for 'spleeter'
+pkgname=spleeter
+version=2.3.0
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3 python3-poetry-core libsndfile"
+depends="python3-ffmpeg-python python3-httpx python3-pandas python3-sympy python3-typer"
+short_desc="Deezer source separation library including pretrained models"
+maintainer="The Big Kuks <skykuker@gmail.com>"
+license="MIT"
+homepage="https://research.deezer.com/projects/spleeter.html"
+changelog="https://raw.githubusercontent.com/deezer/spleeter/master/CHANGELOG.md"
+distfiles="https://github.com/deezer/spleeter/archive/refs/tags/v${version}.tar.gz"
+checksum=fbe3bfd6a7ad79ebe77c14e3f24df9ab7b502c2f47e41069ff00f99b4e50a576
+
+post_install() {
+	vlicense LICENSE
+}

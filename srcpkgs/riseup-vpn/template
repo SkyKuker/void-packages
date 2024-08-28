@@ -1,0 +1,45 @@
+# Template file for 'riseup-vpn'
+pkgname=riseup-vpn
+version=0.24.5
+revision=1
+hostmakedepends="cmake qt6-base go gcc-go qt6-tools python3 which"
+makedepends="qt6-declarative-devel qt6-svg-devel"
+depends="openvpn python python3"
+short_desc="Easy, fast, and secure VPN service from riseup.net"
+maintainer="The Big Kuks <skykuker@gmail.com>"
+license="GPL-3.0-only"
+homepage="https://riseup.net/en/vpn"
+changelog="https://0xacab.org/leap/bitmask-vpn/-/raw/b22edc65c56376176b789758297fa996b3bd1cc8/CHANGELOG"
+distfiles="https://0xacab.org/leap/bitmask-vpn/-/archive/${version}/bitmask-vpn-${version}.tar.gz"
+checksum=e56a12d27678c4820defb6fb8d436891cf7e60d6569c3fd2cb41d179832749f6
+
+do_patch() {
+	vsed -i 's@/usr/sbin/bitmask-root@/usr/bin/bitmask-root@g' helpers/se.leap.bitmask.policy
+	vsed -i 's@/usr/sbin/bitmask-root@/usr/bin/bitmask-root@g' pkg/launcher/launcher_linux.go
+	vsed -i 's@/usr/sbin/bitmask-root@/usr/bin/bitmask-root@g' pkg/pickle/helpers.go
+	vsed -i 's@/usr/sbin/bitmask-root@/usr/bin/bitmask-root@g' pkg/pickle/helpers/bitmask-root
+}
+
+do_configure() {
+	PROVIDER=riseup make vendor
+}
+
+do_build() {
+	PROVIDER=riseup make build -j $(nproc)
+}
+
+do_install() {
+	vinstall ${FILESDIR}/$pkgname.desktop 0644 \
+		usr/share/applications
+
+	vinstall ${FILESDIR}/$pkgname.png 0644 \
+		usr/share/icons/hicolor/128x128/apps
+
+	vinstall gui/resources/riseup-icon.svg 0644 usr/share/icons/hicolor/scalable/apps
+
+	vinstall helpers/se.leap.bitmask.policy 0644 usr/share/polkit-1/actions
+
+	vbin helpers/bitmask-root
+
+	vbin build/qt/release/$pkgname
+}

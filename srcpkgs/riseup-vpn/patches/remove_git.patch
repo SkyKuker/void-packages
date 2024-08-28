@@ -1,0 +1,21 @@
+Removes any relevant mention of git in the sources as per policy of void-packages. Also fixing failed builds.
+--- a/Makefile
++++ b/Makefile
+@@ -14,7 +14,7 @@
+ APPNAME ?= $(shell VENDOR_PATH=${VENDOR_PATH} branding/scripts/getparam appname | tail -n 1)
+ TARGET ?= $(shell VENDOR_PATH=${VENDOR_PATH} branding/scripts/getparam binname | tail -n 1)
+ PROVIDER ?= $(shell grep ^'provider =' ${VENDOR_PATH}/vendor.conf | cut -d '=' -f 2 | cut -d ',' -f 1 | tr -d "[:space:]")
+-VERSION ?= $(shell git describe 2> /dev/null)
++VERSION ?= ${version}
+ ifeq ($(VERSION),)
+    VERSION := "unknown"
+ endif
+--- a/Makefile
++++ b/Makefile
+@@ -353,4 +353,4 @@
+-prepare_templates: generate tgz
++prepare_templates: generate
+	@mkdir -p build/${PROVIDER}/bin/ deploy
+	@cp ${TEMPLATES}/makefile/Makefile build/${PROVIDER}/Makefile
+	@VERSION=${VERSION} VENDOR_PATH=${VENDOR_PATH} ${SCRIPTS}/generate-vendor-make build/${PROVIDER}/vendor.mk
+

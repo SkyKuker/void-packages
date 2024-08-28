@@ -1,0 +1,30 @@
+# Template file for 'lalalai'
+pkgname=lalalai
+version=1.4.0
+revision=1
+archs="x86_64"
+short_desc="Split vocal and instrumental tracks quickly and accurately"
+maintainer="The Big Kuks <skykuker@gmail.com>"
+license="custom:Proprietary"
+homepage="https://lalal.ai/tools-and-api"
+distfiles="https://d.lalal.ai/app/lalalai_1.4.0_amd64.tar.bz2"
+checksum=d1d5b75d8f05a50800763079c75aafd846dd7760cf28a518e1aca63c005a7ab6
+repository=nonfree
+restricted=yes
+nostrip=yes
+
+do_install() {
+	vlicense doc/eula
+	
+	vinstall ${FILESDIR}/$pkgname.desktop 0644 \
+		usr/share/applications
+		
+	vinstall ${FILESDIR}/$pkgname.png 0644 \
+		usr/share/icons/hicolor/48x48/apps
+		
+	vbin lalalai-bin lalalai
+	
+	rm -r lala* doc
+	
+	vcopy * usr/lib
+}

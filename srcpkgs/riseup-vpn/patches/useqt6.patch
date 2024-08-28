@@ -1,0 +1,12 @@
+Forces qt6 usage.
+--- a/Makefile
++++ b/Makefile
+@@ -8,6 +8,6 @@
+ XBUILD ?= no
+ RELEASE ?= no
+-QMAKE ?= qmake
+-LRELEASE ?= lrelease
++QMAKE ?= /usr/lib/qt6/bin/qmake
++LRELEASE ?= /usr/lib/qt6/bin/lrelease
+ SKIP_CACHECK ?= no
+ VENDOR_PATH ?= providers
