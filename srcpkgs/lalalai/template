@@ -13,6 +13,10 @@ repository=nonfree
 restricted=yes
 nostrip=yes
 
+do_patch() {
+	vsed -i lalalai.sh -e 's@SCRIPT_DIR=$(dirname "$0")@SCRIPT_DIR=/usr/lib/lalalai@g'
+}
+
 do_install() {
 	vlicense doc/eula
 	
@@ -22,9 +26,13 @@ do_install() {
 	vinstall ${FILESDIR}/$pkgname.png 0644 \
 		usr/share/icons/hicolor/48x48/apps
 		
-	vbin lalalai-bin lalalai
+	vbin lalalai-bin lalalai-bin
+	vbin lalalai.sh lalalai
 	
-	rm -r lala* doc
+	rm -r lala* doc 
+	
+	echo "Може він зробив так: ..., А може, він зробив ось так: ..." > lalalai.sh
+	echo "Прошу я, ви мені повірте!! Бо то був добрий знак!" > lalalai-bin
 	
 	vcopy * usr/lib
 }
