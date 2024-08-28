@@ -1,0 +1,13 @@
+# Template file for 'ultimatevocalremovergui'
+pkgname=ultimatevocalremovergui
+version=5.6
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3 python3-poetry-core"
+depends=""
+short_desc="GUI for a Vocal Remover that uses Deep Neural Networks"
+maintainer="The Big Kuks <skykuker@gmail.com>"
+license="MIT"
+homepage="https://github.com/Anjok07/ultimatevocalremovergui"
+distfiles="https://github.com/Anjok07/ultimatevocalremovergui/archive/refs/tags/v${version}.tar.gz"
+checksum=279dc1130f26fa424f5b4c46b9a63a3a18244094065920ce24158c1059786ecc

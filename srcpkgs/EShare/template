@@ -1,0 +1,30 @@
+# Template file for 'EShare'
+pkgname=EShare
+version=7.5.0509
+revision=1
+archs="x86_64"
+makedepends="gstreamer1-devel gst-plugins-base1-devel"
+short_desc="Screen sharing tool for business presentation and education"
+maintainer="The Big Kuks <skykuker@gmail.com>"
+license="custom:Proprietary"
+homepage="https://eshare.app"
+distfiles="https://cdn.sharemax.cn/rel/linux/EShareClient_v${version}_amd64.deb"
+checksum=e15c79517b62e2e90afc84c4043ff5ec2354251ca8e719b800f04060bfa25d11
+nopie=yes
+nostrip=yes
+
+do_patch() {
+	vsed -i 's@Terminal=false@Terminal=false\nCategories=AudioVideo;@g' EShare/EShare.desktop
+}
+
+do_install() {
+	vinstall EShare/icon.png 0644 usr/share/icons/hicolor/72x72/apps
+
+	vinstall EShare/EShare.desktop 0644 usr/share/applications
+
+	rm -r EShare/EShare.desktop EShare/icon.png EShare/extralib*
+
+	vmkdir opt
+
+	vcopy "*" opt/EShare
+}
