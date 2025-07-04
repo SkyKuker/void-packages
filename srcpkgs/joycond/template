@@ -1,0 +1,18 @@
+# Template file for 'joycond'
+pkgname=joycond
+version=0.1.0
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config"
+makedepends="libevdev-devel eudev-libudev-devel"
+depends=""
+short_desc="Userspace daemon to combine Joy-Cons from the hid-nintendo kernel driver"
+maintainer="The Big Kuks <skykuker@gmail.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/DanielOgorchock/joycond"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=27ece53f646f15d0e2fe13032f88139c51d39d42034b1cf3d2dd86cf4b08718d
+
+post_install() {
+	vsv joycond
+}

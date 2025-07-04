@@ -12,9 +12,9 @@ Removes any relevant mention of git in the sources as per policy of void-package
  endif
 --- a/Makefile
 +++ b/Makefile
-@@ -353,4 +353,4 @@
--prepare_templates: generate tgz
-+prepare_templates: generate
+@@ -364,4 +364,4 @@
+-prepare_templates: tgz
++prepare_templates:
 	@mkdir -p build/${PROVIDER}/bin/ deploy
 	@cp ${TEMPLATES}/makefile/Makefile build/${PROVIDER}/Makefile
 	@VERSION=${VERSION} VENDOR_PATH=${VENDOR_PATH} ${SCRIPTS}/generate-vendor-make build/${PROVIDER}/vendor.mk

@@ -1,6 +1,6 @@
 # Template file for 'riseup-vpn'
 pkgname=riseup-vpn
-version=0.24.5
+version=0.24.8
 revision=1
 hostmakedepends="cmake qt6-base go gcc-go qt6-tools python3 which"
 makedepends="qt6-declarative-devel qt6-svg-devel"
@@ -11,7 +11,7 @@ license="GPL-3.0-only"
 homepage="https://riseup.net/en/vpn"
 changelog="https://0xacab.org/leap/bitmask-vpn/-/raw/b22edc65c56376176b789758297fa996b3bd1cc8/CHANGELOG"
 distfiles="https://0xacab.org/leap/bitmask-vpn/-/archive/${version}/bitmask-vpn-${version}.tar.gz"
-checksum=e56a12d27678c4820defb6fb8d436891cf7e60d6569c3fd2cb41d179832749f6
+checksum=e39321693c649c97175d44614db753e7d38f23fc0ef7a13d4a49ed5f53a2dd0d
 
 do_patch() {
 	vsed -i 's@/usr/sbin/bitmask-root@/usr/bin/bitmask-root@g' helpers/se.leap.bitmask.policy
