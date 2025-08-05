@@ -1,0 +1,18 @@
+# Template file for 'zvbi'
+pkgname=zvbi
+version=0.2.42
+revision=1
+build_style=gnu-configure
+hostmakedepends="automake gettext-devel-tools libtool"
+short_desc="Vertical Blanking Interval (VBI) utilities"
+maintainer="SkyKuker <skykuker@gmail.com>"
+license="GPL-2.0-or-later"
+homepage="https://github.com/zapping-vbi/zvbi"
+changelog="https://raw.githubusercontent.com/zapping-vbi/zvbi/refs/heads/main/ChangeLog"
+distfiles="https://github.com/zapping-vbi/zvbi/archive/refs/tags/v${version}.tar.gz"
+checksum=e7614a847ce7dd2c05f1db84d21dcf25085565932efb014f27107ae940884d7f
+
+pre_configure() {
+	./autogen.sh
+}
+

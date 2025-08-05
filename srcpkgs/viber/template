@@ -1,0 +1,31 @@
+# Template file for 'viber'
+pkgname=viber
+version=1
+revision=1
+archs=x86_64
+hostmakedepends=""
+makedepends="zvbi"
+depends=""
+short_desc="Authentic conversations, the way you like them"
+maintainer="SkyKuker <skykuker@gmail.com>"
+license="custom:Proprietary"
+homepage="https://viber.com"
+distfiles="https://download.cdn.viber.com/desktop/Linux/viber.rpm"
+checksum=d450464a13f8ea3a6ef185f783ba06f7a034bc9fbdf5ef94a7da137a15cfc45c
+repository=nonfree
+
+do_install() {
+	vinstall usr/share/applications/viber.desktop 0644 \
+		usr/share/applications
+
+	vmkdir opt
+	vcopy opt/viber opt
+
+	for res in 16 24 32 48 64 96 128 256; do
+		vinstall usr/share/viber/${res}x${res}.png 0644 \
+			usr/share/icons/hicolor/${res}x${res}/apps viber.png
+	done
+
+	vinstall usr/share/icons/hicolor/scalable/apps/Viber.svg 0644 \
+		usr/share/icons/hicolor/scalable/apps/
+}
