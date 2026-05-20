@@ -1,9 +1,10 @@
 # Template file for 'golangci-lint'
 pkgname=golangci-lint
-version=1.60.2
+version=2.11.4
 revision=1
 build_style=go
-go_import_path="github.com/golangci/golangci-lint"
+build_helper=qemu
+go_import_path="github.com/golangci/golangci-lint/v2"
 go_package="./cmd/golangci-lint"
 go_ldflags="-X main.version=${version} -X main.date=${SOURCE_DATE_EPOCH} -X main.commit=v${version}"
 short_desc="Linters Runner for Go"
@@ -12,11 +13,26 @@ license="GPL-3.0-only"
 homepage="https://github.com/golangci/golangci-lint"
 changelog="https://raw.githubusercontent.com/golangci/golangci-lint/master/CHANGELOG.md"
 distfiles="https://github.com/golangci/golangci-lint/archive/v${version}.tar.gz"
-checksum=3c9b7e9edce898eee20077b4b60c2807783dfbe96038d0470f6f4ceaae889568
+checksum=388dc80d6bd01417144c2bad2b21f58fc069f66bb91f63c111b5e826e67d240a
+_completions="bash zsh fish"
+
+if [ "$CROSS_BUILD" -a "$XBPS_TARGET_MACHINE" = "aarch64-musl" ]; then
+	broken="broken qemu"
+fi
 
 # fix: collect2: fatal error: cannot find 'ld'
 export LDFLAGS="-fuse-ld=bfd"
 
+post_build() {
+	local cli=$(find "$GOPATH/bin" -name $pkgname)
+	for shell in $_completions; do
+		vtargetrun "$cli" completion "$shell" >"completion.$shell"
+	done
+}
+
 post_install() {
+	for shell in $_completions; do
+		vcompletion "completion.$shell" "$shell"
+	done
 	vdoc README.md
 }

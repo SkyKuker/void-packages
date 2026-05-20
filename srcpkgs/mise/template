@@ -1,18 +1,23 @@
 # Template file for 'mise'
 pkgname=mise
-version=2024.8.12
+version=2026.5.3
 revision=1
 build_style=cargo
-make_check_args="-- --skip cli --skip runtime_symlinks::tests::test_list_symlinks"
-hostmakedepends="pkg-config libgit2-1.8-devel"
-makedepends="openssl-devel libgit2-1.8-devel libzstd-devel"
+hostmakedepends="pkg-config"
+makedepends="openssl-devel libzstd-devel bzip2-devel"
+depends="usage"
+checkdepends="git"
 short_desc="Polyglot runtime manager (asdf rust clone)"
 maintainer="Daniel Lewan <daniel@teddydd.me>"
 license="MIT"
 homepage="https://github.com/jdx/mise"
 changelog="https://github.com/jdx/mise/releases"
 distfiles="https://github.com/jdx/mise/archive/v${version}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=55a9b21296e9a0b0131865efa7e0ec0d61d7c86d9e93758cb0f9062b1b795b44
+checksum=a40b3ecc7f3b92de703f016ade49f250fb9a280d48a0aae0bfab608bb0c48b98
+
+case "$XBPS_TARGET_MACHINE" in
+	i686*) broken="runs out of memory" ;;
+esac
 
 post_install() {
 	vlicense LICENSE
@@ -26,5 +31,5 @@ post_install() {
 rtx_package() {
 	depends="${sourcepkg}>=${version}_${revision}"
 	short_desc+=" (transitional dummy package)"
-	build_style=meta
+	metapackage=yes
 }

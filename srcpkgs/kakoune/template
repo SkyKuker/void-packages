@@ -1,7 +1,7 @@
 # Template file for 'kakoune'
 pkgname=kakoune
 reverts=20180409_1
-version=2024.05.18
+version=2026.04.12
 revision=1
 build_style=gnu-makefile
 make_build_args="debug=no gzip_man=no"
@@ -12,7 +12,7 @@ maintainer="Orphaned <orphan@voidlinux.org>"
 license="Unlicense"
 homepage="https://kakoune.org"
 distfiles="https://github.com/mawww/kakoune/releases/download/v${version}/kakoune-${version}.tar.bz2"
-checksum=dae8ac2e61d21d9bcd10145aa70b421234309a7b0bc57fad91bc34dbae0cb9fa
+checksum=ce67adc8af7b20550463332c38e389cacfdd80f709e14b9940c127091aab0681
 
 post_patch() {
 	vsed -i -e 's/-O3//' Makefile

@@ -1,6 +1,6 @@
 # Template file for 'shotman'
 pkgname=shotman
-version=0.4.7
+version=0.5.0
 revision=1
 build_style=cargo
 build_helper="qemu"
@@ -10,10 +10,10 @@ depends="slurp"
 short_desc="Uncompromising screenshot GUI for Wayland"
 maintainer="Nicolas Rojas <code@nicolasrojas.me>"
 license="ISC"
-homepage="https://sr.ht/~whynothugo/shotman"
-changelog="https://git.sr.ht/~whynothugo/shotman/tree/main/item/README.md#changelog"
+homepage="https://shotman.whynothugo.nl"
+changelog="https://git.sr.ht/~whynothugo/shotman/blob/main/CHANGELOG.md"
 distfiles="https://git.sr.ht/~whynothugo/shotman/archive/v${version}.tar.gz"
-checksum=8a2239b37bababcc10db787d931f5d83c3eb254a0f1b30fa5e2d4dd31eff4cc5
+checksum=b2cb324db9ac3ad892eea7eca6fb71d648d7062d063fe8072d0720335c644d68
 
 export SHOTMAN_VERSION="v${version}"
 

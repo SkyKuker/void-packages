@@ -1,20 +1,22 @@
 # Template file for 'ergo'
 pkgname=ergo
-version=2.14.0
-revision=2
+version=2.18.0
+revision=1
 build_style=go
 go_import_path="github.com/ergochat/ergo"
+go_build_tags="i18n mysql postgresql sqlite"
 go_ldflags="-X main.version=$version"
 short_desc="Modern IRC server with integrated bouncer features and services"
-maintainer="Allen Sobot <chilledfrogs@disroot.org>"
+maintainer="Lydia Sobot <chilledfrogs@disroot.org>"
 license="MIT"
 homepage="https://ergo.chat/"
 changelog="https://raw.githubusercontent.com/ergochat/ergo/master/CHANGELOG.md"
 distfiles="https://github.com/ergochat/ergo/archive/v${version}.tar.gz"
-checksum=60085302182e54b9afe1a3f0c4e3a9da16fecdaa6bc4c1f0aceccded856969dd
+checksum=5dafcdc9b1eaed0273d54dc274a050d983f79057fbc529af0c52704b1a540680
 system_accounts="_ergo"
 _ergo_homedir="/var/lib/ergo"
 make_dirs="/var/lib/ergo 0755 _ergo _ergo"
+replaces="oragono>=0"
 
 post_install() {
 	vlicense LICENSE
@@ -34,6 +36,6 @@ post_install() {
 
 oragono_package() {
 	depends="${sourcepkg}>=${version}_${revision}"
-	build_style=meta
+	metapackage=yes
 	short_desc+=" (transitional dummy package)"
 }

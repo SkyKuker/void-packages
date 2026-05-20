@@ -1,6 +1,6 @@
 # Template file for 'konversation'
 pkgname=konversation
-version=24.05.1
+version=26.04.1
 revision=1
 build_style=cmake
 configure_args="-DBUILD_TESTING=OFF -DKF6_HOST_TOOLING=/usr/lib/cmake
@@ -14,13 +14,13 @@ makedepends="qt6-tools-devel qt6-qt5compat-devel qt6-multimedia-devel
  kf6-kitemviews-devel kf6-kio-devel kf6-knewstuff-devel kf6-knotifications-devel
  kf6-knotifyconfig-devel kf6-kparts-devel kf6-kstatusnotifieritem-devel
  kf6-ktextwidgets-devel kf6-kwallet-devel kf6-kwidgetsaddons-devel
- kf6-kwindowsystem-devel"
-depends="qt6-plugin-tls-openssl"
+ kf6-kwindowsystem-devel kf6-kglobalaccel-devel qca-qt6-devel"
+depends="qt6-plugin-tls-openssl qt6-tools"
 short_desc="User friendly IRC client for KDE"
 maintainer="Piotr Wójcik <chocimier@tlen.pl>"
 license="GPL-2.0-or-later"
 homepage="https://konversation.kde.org"
 changelog="https://kde.org/announcements/changelogs/gear/${version}/#konversation"
 distfiles="${KDE_SITE}/release-service/${version}/src/${pkgname%5}-${version}.tar.xz"
-checksum=35798fd952229828e447698dae6c43626456a5ba5c432f32c748ec6d3d7916f5
+checksum=c1717dbec5f93ce238e6c34885730c7364b795114d7dadfb3ac1ac8506c2ef89
 python_version=3

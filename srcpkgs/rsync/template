@@ -1,11 +1,11 @@
 # Template file for 'rsync'
 pkgname=rsync
-version=3.3.0
+version=3.4.3
 revision=1
 build_style=gnu-configure
 configure_args="--with-included-zlib=no --with-rrsync"
 conf_files="/etc/rsyncd.conf"
-hostmakedepends="perl python3-commonmark"
+hostmakedepends="perl python3-cmarkgfm"
 makedepends="zlib-devel acl-devel popt-devel xxHash-devel liblz4-devel
  openssl-devel libzstd-devel"
 short_desc="Remote fast incremental file transfer tool"
@@ -13,8 +13,8 @@ maintainer="Leah Neukirchen <leah@vuxu.org>"
 license="GPL-3.0-only"
 homepage="https://rsync.samba.org/"
 changelog="https://download.samba.org/pub/rsync/NEWS"
-distfiles="https://www.samba.org/ftp/rsync/src/rsync-$version.tar.gz"
-checksum=7399e9a6708c32d678a72a63219e96f23be0be2336e50fd1348498d07041df90
+distfiles="https://www.samba.org/ftp/rsync/src/rsync-${version}.tar.gz"
+checksum=c72e63ca3021cbc80ba86ec30102773f4c5631fbc492b52e773b3958f82a53d3
 
 # Force enable IPv6 on musl - upstream bug https://bugzilla.samba.org/show_bug.cgi?id=10715
 CFLAGS="-DINET6"

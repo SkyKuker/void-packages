@@ -1,6 +1,6 @@
 # Template file for 'kontactinterface'
 pkgname=kontactinterface
-version=24.05.1
+version=26.04.1
 revision=1
 build_style=cmake
 configure_args="-DBUILD_TESTING=OFF -DKF6_HOST_TOOLING=/usr/lib/cmake
@@ -15,10 +15,10 @@ maintainer="John <me@johnnynator.dev>"
 license="LGPL-2.1-or-later"
 homepage="https://kontact.kde.org/"
 distfiles="${KDE_SITE}/release-service/${version}/src/kontactinterface-${version}.tar.xz"
-checksum=158ff3b7a9bdda186ed0b863cece8b98054f475db33eb605d0f0dc30c97b78be
+checksum=aecc871809676d6a70f963a80e8b75f31e527f6533e6b5a6b9c409b29d0a1ab5
 
 kontactinterface-devel_package() {
-	depends="${sourcepkg}>=${version}_${revision} ${makedepends}"
+	depends="${sourcepkg}>=${version}_${revision} kf6-kparts-devel"
 	short_desc+=" - development files"
 	pkg_install() {
 		vmove usr/include

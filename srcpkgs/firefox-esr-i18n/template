@@ -1,8 +1,8 @@
 # Template file for 'firefox-esr-i18n'
 pkgname=firefox-esr-i18n
-version=128.1.0
+version=140.8.0
 revision=1
-build_style=meta
+metapackage=yes
 short_desc="Firefox ESR language packs"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="MPL-2.0"
@@ -15,103 +15,109 @@ do_extract() {
 }
 
 _languages=(
-	'ach    "Acholi"'
-	'af     "Afrikaans"'
-	'an     "Aragonese"'
-	'ar     "Arabic"'
-	'ast    "Asturian"'
-	'az     "Azerbaijani"'
-	'be     "Belarusian"'
-	'bg     "Bulgarian"'
-	'bn     "Bengali"'
-	'br     "Breton"'
-	'bs     "Bosnian"'
-	'ca     "Catalan"'
+	'ach         "Acholi"'
+	'af          "Afrikaans"'
+	'an          "Aragonese"'
+	'ar          "Arabic"'
+	'ast         "Asturian"'
+	'az          "Azerbaijani"'
+	'be          "Belarusian"'
+	'bg          "Bulgarian"'
+	'bn          "Bengali"'
+	'br          "Breton"'
+	'bs          "Bosnian"'
+	'ca          "Catalan"'
 	'ca-valencia "Catalan (Valencian)"'
-	'cak    "Kaqchikel"'
-	'cs     "Czech"'
-	'cy     "Welsh"'
-	'da     "Danish"'
-	'de     "German"'
-	'dsb    "Lower Sorbian"'
-	'el     "Greek"'
-	'en-CA  "English (Canada)"'
-	'en-GB  "English (British)"'
-	'en-US  "English (US)"'
-	'eo     "Esperanto"'
-	'es-AR  "Spanish (Argentina)"'
-	'es-CL  "Spanish (Chile)"'
-	'es-ES  "Spanish (Spain)"'
-	'es-MX  "Spanish (Mexico)"'
-	'et     "Estonian"'
-	'eu     "Basque"'
-	'fa     "Persian"'
-	'ff     "Fulah"'
-	'fi     "Finnish"'
-	'fr     "French"'
-	'fy-NL  "Frisian"'
-	'ga-IE  "Irish"'
-	'gd     "Gaelic (Scotland)"'
-	'gl     "Galician"'
-	'gn     "Guarani"'
-	'gu-IN  "Gujarati (India)"'
-	'he     "Hebrew"'
-	'hi-IN  "Hindi (India)"'
-	'hr     "Croatian"'
-	'hsb    "Upper Sorbian"'
-	'hu     "Hungarian"'
-	'hy-AM  "Armenian"'
-	'ia     "Interlingua"'
-	'id     "Indonesian"'
-	'is     "Icelandic"'
-	'it     "Italian"'
-	'ja     "Japanese"'
-	'ka     "Georgian"'
-	'kab    "Kabyle"'
-	'kk     "Kazakh"'
-	'km     "Khmer"'
-	'kn     "Kannada"'
-	'ko     "Korean"'
-	'lij    "Ligurian"'
-	'lt     "Lithuanian"'
-	'lv     "Latvian"'
-	'mk     "Macedonian"'
-	'mr     "Marathi"'
-	'ms     "Malay"'
-	'my     "Burmese"'
-	'nb-NO  "Norwegian (Bokmål)"'
-	'ne-NP  "Nepali"'
-	'nl     "Dutch"'
-	'nn-NO  "Norwegian (Nynorsk)"'
-	'oc     "Occitan"'
-	'pa-IN  "Punjabi"'
-	'pl     "Polish"'
-	'pt-BR  "Portuguese (Brazilian)"'
-	'pt-PT  "Portuguese (Portugal)"'
-	'rm     "Romansh"'
-	'ro     "Romanian"'
-	'ru     "Russian"'
-	'si     "Sinhala"'
-	'sk     "Slovak"'
-	'skr    "Saraiki"'
-	'sl     "Slovenian"'
-	'son    "Songhai"'
-	'sq     "Albanian"'
-	'sr     "Serbian"'
-	'sv-SE  "Swedish"'
-	'ta     "Tamil"'
-	'te     "Telugu"'
-	'th     "Thai"'
-	'tl     "Tagalog"'
-	'tr     "Turkish"'
-	'trs    "Triqui"'
-	'uk     "Ukrainian"'
-	'ur     "Urdu"'
-	'uz     "Uzbek"'
-	'vi     "Vietnamese"'
-	'xh     "Xhosa"'
-	'zh-CN  "Chinese (Simplified)"'
-	'zh-TW  "Chinese (Traditional)"'
+	'cak         "Kaqchikel"'
+	'cs          "Czech"'
+	'cy          "Welsh"'
+	'da          "Danish"'
+	'de          "German"'
+	'dsb         "Lower Sorbian"'
+	'el          "Greek"'
+	'en-CA       "English (Canada)"'
+	'en-GB       "English (British)"'
+	'en-US       "English (US)"'
+	'eo          "Esperanto"'
+	'es-AR       "Spanish (Argentina)"'
+	'es-CL       "Spanish (Chile)"'
+	'es-ES       "Spanish (Spain)"'
+	'es-MX       "Spanish (Mexico)"'
+	'et          "Estonian"'
+	'eu          "Basque"'
+	'fa          "Persian"'
+	'ff          "Fulah"'
+	'fi          "Finnish"'
+	'fr          "French"'
+	'fur         "Friulian"'
+	'fy-NL       "Frisian"'
+	'ga-IE       "Irish"'
+	'gd          "Gaelic (Scotland)"'
+	'gl          "Galician"'
+	'gn          "Guarani"'
+	'gu-IN       "Gujarati (India)"'
+	'he          "Hebrew"'
+	'hi-IN       "Hindi (India)"'
+	'hr          "Croatian"'
+	'hsb         "Upper Sorbian"'
+	'hu          "Hungarian"'
+	'hy-AM       "Armenian"'
+	'ia          "Interlingua"'
+	'id          "Indonesian"'
+	'is          "Icelandic"'
+	'it          "Italian"'
+	'ja          "Japanese"'
+	'ka          "Georgian"'
+	'kab         "Kabyle"'
+	'kk          "Kazakh"'
+	'km          "Khmer"'
+	'kn          "Kannada"'
+	'ko          "Korean"'
+	'lij         "Ligurian"'
+	'lt          "Lithuanian"'
+	'lv          "Latvian"'
+	'mk          "Macedonian"'
+	'mr          "Marathi"'
+	'ms          "Malay"'
+	'my          "Burmese"'
+	'nb-NO       "Norwegian (Bokmål)"'
+	'ne-NP       "Nepali"'
+	'nl          "Dutch"'
+	'nn-NO       "Norwegian (Nynorsk)"'
+	'oc          "Occitan"'
+	'pa-IN       "Punjabi"'
+	'pl          "Polish"'
+	'pt-BR       "Portuguese (Brazilian)"'
+	'pt-PT       "Portuguese (Portugal)"'
+	'rm          "Romansh"'
+	'ro          "Romanian"'
+	'ru          "Russian"'
+	'sat         "Santali"'
+	'sc          "Sardinian"'
+	'sco         "Scots"'
+	'si          "Sinhala"'
+	'sk          "Slovak"'
+	'skr         "Saraiki"'
+	'sl          "Slovenian"'
+	'son         "Songhai"'
+	'sq          "Albanian"'
+	'sr          "Serbian"'
+	'sv-SE       "Swedish"'
+	'szl         "Silesian"'
+	'ta          "Tamil"'
+	'te          "Telugu"'
+	'tg          "Tajik"'
+	'th          "Thai"'
+	'tl          "Tagalog"'
+	'tr          "Turkish"'
+	'trs         "Triqui"'
+	'uk          "Ukrainian"'
+	'ur          "Urdu"'
+	'uz          "Uzbek"'
+	'vi          "Vietnamese"'
+	'xh          "Xhosa"'
+	'zh-CN       "Chinese (Simplified)"'
+	'zh-TW       "Chinese (Traditional)"'
 )
 
 depends="firefox-esr>=${version}"
@@ -139,100 +145,106 @@ _pkgtmpl() {
 	}
 }
 
-checksum="acb35cf817466b561d1d12b7b697713db68e12b8caec2bf210bb4896088cd3b1
- f18259914694c89422dd36e8d67a6040bb632d831148256e3ac19737201185bc
- 04d40b8394963c2ee07a220bd4384c34c3545a4994c3881f74bc64eeae13c194
- 4bd1562e205b6598263b01857d804b1c572396d5afc8e4324f4756343b383695
- 483c5e3a63959f9c466b6d9c13cceafe876df85607969b931ff3ce72374d7b83
- 13dfea2d42ce97af611c72ce4e0bbbeeab6770bb42d0477a7056017ee97d606e
- 5d1ee6f61d0dfdf26e941954dfd785b25199cc20cd91de81f4b4a27d6365470b
- 26dea85ca0280baf0ac25e0c6492cd9a44b5cbd568d4d6ce23404474df27d326
- dcdb88b784ee5c4cd016f0fd762fc8df8b354e50ee995d764144e0d363a4347c
- fa911c3beb074e7527f93bb257a642023a1d83082027dfb2faa5458b05cf46e5
- 8ed2a5dde855585989d5eca73ec7977457501cfee8048823ce80715b616e1bda
- 7bbd581a67ecf4ebdca8967dc0674bb44d9b868a30f61e4b6cb9e7938af26dcd
- 32d0db970c92b56588886c804d41cfafb833ec604cb6fc5cbe0c836d1eac4983
- 570401618992325f6b521ef117c6967d065a9e98bf2e755c75f0324ef5418f49
- 6be9e77f341efc3d0d71a5cc8872190060bd2262f7ec09f40ea6c86fd15b5074
- 509b9238d893c996e11fcb8c268c05289727239783b86071da315912ff89a7dd
- b15118140f114ec1ffc6d82c276d4dd1a1445ae755917230774040f1a1480465
- 7afa4cd01551d4506ba7e9c12e1cd55d19efdff58abb59f6ec19f7df4fb3dfad
- ad6a05613eaafa7162b76bcfdfdd1f251cf8934c2f7e8f5ddab1dc9f8a856a1d
- 07a397022da34a456fda7c32bede3edf5bdf5077fa016833fbdb266d4e8667d7
- dce15e23cfe84a291effd9a6f4327d4a57c8cf1d9edbf780240db8969182b30a
- 53858d1943924e23c404b4ef80618180d6a2d8d748f3f6fe04c8a3b670ef93ba
- c8d56b5031fcb8cec962aeaa2c07f2d03f6b58487436efcc334d129bc9b28be8
- c66e2a41d65297dfbf8bd7e3ecf2cd2c85c21459f83f718656fedd4398b97ea3
- 0f377aa9f9c926d78a37358132466811a02f3e791d8bfb588b8fe5156f03aafd
- 203af463a62e6026a1425c40d7d46392412aedb9cca568418db5dddebe9baeea
- fc0c13af23c9ef109cd273724216f874e730829cf29ff86dabceff858dce9449
- 987856fb6bc61abdd62cf225049e70560c966e647b1d8574a673113053c52412
- 51b8a331b074eedc769ac9673c4b79ee34da664f1bd3e1c8c9b650a453e6af6f
- 7e79ccbeb9de530e080bc52efd46e5ade4db47dead39ea54a41395f4783413bc
- c664dc3a49772f87fa7080aed98d8a96278814ce2a34e67fe342464c87efdc03
- aaaaa648d44b133ccf73a2805e96f875169f06ac838ffdaf179e803c0a1fefff
- 64a47c5a34c20a19ea94eecb558bf1dc80b8b435f6db3b8d82438a0069786c26
- fe2ba444f29262a7b9872c9396e19097a5180c66a930eeaa91e76deb63ee3204
- 844cadd4950e4d502ff62ec2fdde2196ab5578265a41a463a767561bae60e79f
- b79f56f443c9b53284ee0f71e339594357a149978e51573aa4afc1db0ae20f8a
- 7b33b12544dad0ede7fa214366ea135b30fbcc9f274cecf35fbb4f4c4e2e9e03
- 59a40e9a9b10eeef2ba2e360b0d085aa98674ed807c17cbef73c3b9e3633d6c0
- 1f46f19115a9f2e11367a10a6b47ecee1a3485d9e6eab634837eb516dddd1d04
- 84d3990ba2427cdb03b977dcc31dee0de525d5c28d4758c4711991d47460ac8a
- cf57743d39aafd319763d9d224d2ddcd39ecc8aa1ee94981cd7a7d669da7a241
- cf09e13b1a89329f7f6ca0bd65f762dda9e804f186d02e52bb15354f9bcf2d02
- a48f97e3002e6ffc7eeec13fbeeb868b8eb9fbde0592f29a03ce22a44a0baefd
- 9c470b463ba3cc2e7c988262e23c136908d1ae6438f2e40d723457635dd6bba5
- c7dfa220bad8bff8df45dc0bd5384bdf5e12be303a4942282bb67202e3cd7e3f
- 06d8374827a85082d2e26d44715e65990f568a89dea36057dd53950685571391
- 6449b1290681a802ad2daa46e03c7b7654cecc62bc5ca54b4b370d39a0848220
- 806712e8cc60723bb0b710e7e55ea3c45248b3ec1756b10ece1f5335f3d64eb4
- 7cfe6bf2422c19381efb1452e0d5647a09f61b81e3473faa778604eb9278183f
- c2ba0242f753ee4f432908b84be50df891dd495e9ce5fb4fd58dd4e49ac444d3
- 8893800f3ac5616d8b2408f3383073ac330e6ebba1786fb06c2a098f52e89685
- 0b0e35d7083c4d578ddc97cd3067d243d142b72a199d0925096a797d10184620
- 5f5a4c7fab8513919d5a3c4d9277db1bcb5a27be0ef6ef6f0f5e646c78e3726c
- 828c6ae9a77c5191e2ca1e45c109d8d502acebbb1ef286530a9337ddc1d59dec
- fc06640c380a02f38a67d6d47a2ad8c113bf4a334fbdf6effd341f3e024ed3d1
- 8c6d2b9b798f82b010c580e717f8fd86a71e168d3383f3d4cdc03eb11bba84a0
- 781ae66df24287ac1b7ebadec2dc0215b5ca8d6a949434ee6686c8ea781deaba
- a1c92b21e984feeb563e32caaabcd560dc8faf247cf55fd6d6c3a386f0f09a5c
- a273e5b5b87f620199c7699cc63543ca8eb8f6f3416acabc07b728fa32ff50a5
- 496ef1e290f16bdaa65d86621f23747ef4dfe766726264a3caa02f8f5d62684d
- 6365370617d0bcb15abc3c861da5838e7195b982424a241f3a26f5b13e34aab1
- b5ad32bc66dd3ed32b096e7d9048cc1c0fe888d2e9210c44360eb02771f02460
- cc8852d71daf570437df0eb6a3b1a5b920dc94cbc6c04168a40100fef2ac968c
- 4705a1710ce69f08e0d1e18445ed8cbac816ed9deecc3b0b005ae874e9094a78
- 7fd0e015f2d2d518f708efce391303797662d937fabec46fc3357b4a67812598
- e5270996809e9225bb6c2be19d50eeaaf618180ba96599a9141191e8aac18e48
- b94b56e2e5b7b3a62e1d73f44eaa7e601b42bb5cb13f7444e1e906c0632c79fb
- 78bab98aec1de184bc545702fae4cb17277cb0b6c7dd2fbdc7cd706c674609b1
- e60d636f69ae2cded48414c1e8474c29d34a9fea1588edf2b93d5cea2cb2e202
- 0df2683f19033733b244c66c80b1a958e57539fee2045f6a91cd1c5c57ab90ed
- 44ff4fd0e9380221a4ae4df0e9fcbebc0d50810818452464d3e366a961a9d028
- 9a69b3f58e209ef08ae972a5940738933d484676e873c7a48142955ec32e2a8c
- 2b50309cc03355a7defc843c16a2276d3b369bdc57fc1088e6169d5b4b1d7c3a
- 10b3a1177463590e14942eebd730d7d2334d18fc31b4b73906a0368108d7724a
- ff7a7f07380f4bdb0afe898797ae1b8b9e9b4d537b10968d426a2919ae521b51
- 9d086c6b4dd275233399fbc6465b335feed6ccc7f13eb2055e7cbf498c04343d
- ed1426c41363d0705e9cf2c7d69fdfe28025215ecbb200249e83ed09f8620bc3
- c25c30b7af26b01bc53c53687611f1c1d8f389b30f6355cd1e5de27b7de69f42
- f09b81618d35df39722cc5bf96815185e961b2c7079e85a4dd1e34daa2c4e80c
- 8d170bfdb333d565f1ffd50d2d6a63d4351cd5e0ff2065344b3c00244ea6621f
- 9910c445f291e5faa302747df6de807ac5ac5ed9f41afb96e184216e5c1099ee
- bcefaeb7d2fba44a77fa988183cb9ec1d46c2ebbf5ebac7207960ed085c71d95
- f067a3e37b31500b85b2ad9d1932d39e931a6cd3e7788bf167b1322c566dfe5e
- ae436532ca32fd10a6154cc684c67e15603bd26a024b9ae9b49214b740b16990
- f2647c7e770b6412d832810ec8a780d3ad1079a235ab642a594f6570f5985456
- 6a373e2d27083ec9de17af21d4cb8264d7d4db7e39a5733c9b8b30844fdabbdc
- c744a6fddc867260dce11edda16f9cace121b9145209cf7987e64fe581901ca6
- 62794e9ff47ca165fda8d1fe0502f401bcf723318b4d6091faf96453d5a1b1d5
- d0b107c2cd066ba39e5c7e83284878654cc6066ea1f3f304d273cb1d52655ae4
- 7f0e352a71681cb1265252d7c882b3421c29ebbef5c63f9fd48f7ed69f3f7a24
- 64ec282623d6c4c9cbcedf101f131900dbc88b218cd5a9149234e68259432d76
- 5ccaec85d0c7477826bd2e5aa5ae33c5e291975f4edced04601fed52a9f22070
- d84d2c76c0140dfe44777c3c6b6a03a8711ce6b116645728ac42669a274bda15
- e046a34b761e3c97c4badafa3174b2861ca95113985666257bd3e34d2fc3ff65
- e596ebc355acbdff433aae91540db0b05dd5a598311c7f49ef10e7a1a6679cd1
- a355d337d30030b0dd9a4d8b4e084712dc8691057f52cd55e3e9016c1a9df833
- 17294fb4c62d8dc6954f6508064b2ccd3f6c69fb9f5f6f3194f4bf16281439a4"
+checksum="cd380efa723dcd49dbad95182f4b6a5648fee3cdb84f0f2c0dbf97e833baed9d
+ 98d32317565e302f77482bf97eb090171575724c805d746e343f85533a110479
+ bdd408139b076581b2930be430471ca85697597b31427dd9528ce51fef90e3f2
+ 769c1ce4e55353a3f9839f1039433b5010100d86b0be52fb32aad10633c2348a
+ 71405ef9cd29680b9c839e873ec995f3c88d203e51b36bada600f64d18c24609
+ dbdeb924c33027937cd27bd0f1f3947ca8aee17b2511c8ad27fb119952fce1bf
+ 05944149ec5eba3bd74eda2872aa427852fffb372e3b4ff7377e2d7526977c0d
+ 726e758bb667c29d70015c22d90207012ab8327c0657fe32af0bac4a602c2cb3
+ 0d33b10fb47e83903c7245aef0ee33f2a8d3244d1439373597733871f4ba37e6
+ 86219f1ada3d602c7849c89d20318bae04f59917d1fa10831cee2205416cbfa4
+ 91725fcbdc4209c95f9502b7c8c02b84fc5dae741f14df2778babd6a34d333a6
+ ccdaf46bb06060fbaf8462f597cfa76321190ffdd6b38c49ab66d3b6b85f459b
+ 71b5d2a1320c73dfb03958077db95d7b7606c95a35f92bd12c5cee26ba73c9bd
+ 1a43900cb711c16a87169677433633f5e2b5fb1729ca1e28bdf58d56fce2f616
+ c4849fa7595735ab4fc1a3e4d16944efcb51682239647c1905e7abf2150ae3f3
+ a2a90d92bb4dfe2140a8f80ab494a9c6ee175a88f9f27a0fa9a034d12f39a4f1
+ 3e9f30b758d33fa34fe1ba9f6d894fc27fa3658a89583b27c9d52884a935b22f
+ 7ff6ab9f5b97b183e6d188a17d18a3ac9d093f311509216eb8b7e871d1bf41a8
+ 9acae17db75e2cab3363e98de1a13d1db690bf37878ed1e7fd917b326caac694
+ 8252a23e06c950104fe8ccfef0a3bb3c4064e24152355275bb8ea083c12bc134
+ 9dfa78e17f8a2cfedaaff925864f5dbb092a8c6ccc2b621e3c4be34d1be5deea
+ 2205c01c1ef27d9fb8b5c12e60118d0d9a4b8feceb71de9f4f2c557b0298deb1
+ 7adc05c7ac3f859dd534979a1e7c4ad0d34c7505a980a4fe9748ced0ee90b91c
+ c4ee17e4fd5df9f77c47d8303fd5bb20aa5aeb7f95a745dd91607e0c12c89b58
+ a1ead2a7bb6fb8cb3fb355280ee49a8636da3b0662b7d7ad810e3ec6285000df
+ 44846870e6a366ae8f7374e87412b1c0113ed28bc0ca70ed9409949aea50ece6
+ d35d71505158bf50425495301b558325fc69665fa99d1387bf03cfed5d3e35a6
+ dcb2dcddb3b1f8eee2f439298aa2465a4e14b73b4442de28927cd749e80d9361
+ c5d06638c1378d3c087274a26b2f0d411d2d7b3f98f3ecf718632a04aab16c69
+ e1bd2e5c51b22094da62b04cfab6bd7e8ab7b968e7f089dd52e3b051b022ddce
+ 65344e165a2fce62dc7ccb3987a89f5e025616683ee539982a4f0cea16380e53
+ f6aa7669ba30e9500f8aa4195a34371451777470a74f4b2fcd7e6a8826d6db2b
+ 52fcd26ec4b99b5f56b9eb83a07f23e810e2e128e6759b24bbf8d69ab8ea9569
+ f3168f45954e905f42610bfc419088b4074bf8961dccb9ad796db5aae7c31136
+ 2ec5642cf9c0f0680402c9c03e30c16ab3fe45d60c45ce5c5ff0a53df3101ff6
+ 839b08312eea81b14dbc77146ee6437474cc1b081f0174ca7981735393fcb8dd
+ e1e61680102b39e50ac58a848e75bed13ee7ef2691b4869b07d0268bad516c74
+ 259764dee242ffca2ce116d1602aea8fea3533cf00c177883df9122d7d7b5ebd
+ 1522eb19518130f3d4417333561c852b59381359f934335538d3ac6d57705c48
+ bc58da3ce0522866a95ba45085d9e0285cdb1110e229deee002a1dc57eb3f01b
+ 5747d4bec767005deb45d56bd7b3f52cb4afbaddabd3c090b0d3eaffa28fb72a
+ 8da057a258dc6f5a134ce9a31098d8282ac105aff32e558f56485742e80fa2a4
+ 8e9a35dd82cbf0870985d719d574e3c1290af5fad0290d8227773c9a8fd51986
+ 3da8f4559bb34d4b9b94a8c3945acd5a937ac27878b50f7b70a5dc37ac15ed5e
+ eb834af6cd5dd5b4184731ee3b6922b48393a790ddb7f6b30005cff62f3b9900
+ 5a86f8d5508f7a6e0fe07d1a0d1802c8db6386c0773617d7bbe61088b11e3f63
+ fc28c3ba632c3634a6e0eccbe7bf3076550b765555f10b9a7a4b2501b15e31aa
+ 119f7a8dbd0174710dc8dbb219e8f36911caae1655ac653139d579a87e5fd6a3
+ e82839786600d4a5df6ac0a1220b07738bc2350256a1673a59f4e82b6dc8bc42
+ 7a884c28dec13b2a69c73152de66930f38b94865ef1b675040882b57f91de53a
+ 9bb273364a63c513e2506b2538b288dcf79a59eafcccb1fa71690144b66bb238
+ ac800b4ae472db53f4ebd444e55af6cf768e98c8b165859bbae467d7dd9f8603
+ ca606f9778dd5e744b08c61214132f71d2b670372af36b63309b21da1983c6fd
+ c7d62e3c89a4912cf41e740c35cd770e9c24ab0e125b9aa8f12b599824fb56d8
+ 59a00112683eadfdcf0ce315968ba64e79e11197cd04ad4047039a567207ec3b
+ 78766aa327976eac847262faad507d4914028064b7cd729f4dd711619b7dcfb9
+ 6c9867fcddcf8e663e8e974339fb5ba3f7a4909e7316c65fdc5aa63b40ff1944
+ 5cdaf6bfbc73b324cc499727ac73ac06cf77f9c443422a396073ec0efbbd8ceb
+ 5473a52b39a6cc2866e657c9cdc2e0303b0db2cf534a5ffcfc4ca0dfc66b682a
+ a9dd81330cb15f89084558cf29d3f32639b05da930ee849ba85dd086d3769c37
+ 020c90a1e4d9b8bfbae26e858810e061e9812330cdabb26d6b3e1386579cb2e5
+ e2a950db81292c3f4fb18c157eb7341e3f7dcb9ebfc72543016f1249cd4a094e
+ 5ab33201445cf0d732a74f9455ab291ea8c46a9864c1ec4694996c8ff25ed23c
+ 4013a30d35796ea21ca2527d7fbddccd9b93387c5ddce10b5bd5b86e8140a585
+ 2125cc0a8fb6363c34bf6c05bbaf3570befd680b2d66df4519007701969b0f43
+ 527cfc70668f55ab07256a6f4320529240afe655c099c9f6b391f62c4045c0f2
+ 1df5196a113638c4968078b4c134348064d319b71d34f969adcabb676a942a0e
+ 5b76067e67c87bfd6605ef61ab88db4c17fda48a824b6b593f26d7de11c76646
+ cf436ca3537272ded552d2b50530b1ffa6e757253d562f9ffc0a9b131e2466b3
+ 3786dbf6802ad2ec50e7833501925a8788d7a136f3d276a90c4577d99a429997
+ 94f08fc028a35b40ec65fbc3061f5a0d044a9e803459409e498f467a00234569
+ ea3f6bc85b4d74fd36112416ed769a1cdadf8b04572d4cdfe7e57086c23843c9
+ 7784fafa1683da3dc403940b323fd228c22f22cd6ee42bbdbadb98a90998f1a8
+ 1090f19d64932742f67a186d1bd1415f276367f34e35a29a4c4a76b61a64876a
+ 8e267a1450c63dccdf8dbeae2498a314e415c6799b3c76dece77e922c8d9b009
+ e390a28603f4b6a9e969c34bf6d0b7cb66fb3715e9e225e97ec74c954d83044c
+ ed75b8ae2c32295514476a2492bf0352e6c1b950473a41380cb90e44d3c0a9c1
+ fad77785b616122c510ab78f1003427cf19922a7acb3cf9506323872b232cc52
+ 51ddfc1299ba8125d8b4214d1c912876676c62281fbd8ff27b68d96d89e4719a
+ 7b38bc7a15d530da53be71f077913bc542e2f4e1c06e38ad2bef573c3e3420c8
+ 20d05afbb5febd05f989894f81c685ffb02959a6dd3ddf99feb5d89ecdd1bb65
+ 196563db260677b3ea2f7dae8b9cb5448bb29f70ac1d33841ae9d116f5e5810f
+ 14c25a01a70ffa71376d0f00d42788490ed3cd4f7903854c188f3ae45134912e
+ 89dcc46f8c542e52e125d94e9a1e2690c9da5c008541f43875e3c4dbf89615b1
+ bab997fa9c59a5e371490cfeb02598f4c712eb0e2fae86275e5b1feaf09e34fe
+ aa5a2e73210405cf9251334e77eea78cc9cacdaa69bdf0a5ac9938df12f159c5
+ 4819ef18f538bc951181a091e4665d37bf9cc452da59fbe8ec451b8e3472efbf
+ 3548ea8e334774bdd86f088208e59d5a783939668edcb1529aa14dc036f5bac4
+ ba028d0c34335cfd02012925fc2177fcd9970cc75763737e41fa644575b44b73
+ f682ea0abcf4ccc307d98fddd1f6896a97a8951cef18704c8f4b4db94fa1e0f6
+ 6fa844a38a0a4d47a3a0b00aba65845384084ac5bc4db8d88f6587a0ebdf3737
+ f8a411b0a1e1b14458cb59f5a55ea61d95c8001f07b216fff32cdc209e177ff2
+ 4aca74d6d29069aad50d57983f15b7eddade6c8fead79e7c6bada2b9adda6b44
+ 13364b597783432162eed1db17f4322319e5e861da1b50bc1a139ad0761e6ac9
+ 25b6fba1fd1a58f9732056042bfb79448470b4a80b524e8fc1530bcfec4eac5a
+ 0e1bcc77920d1fa449eff73552d99341e4fe37aeee19a4bfd3189b41706f49f9
+ 6be93874392e7c441cc034b8a108305411793fe972bb6c395aca3301383cc54a
+ f53dd5bbe7eec00bc31f318659bf4a7178491e9eddd6f3f5f6af15e7d313d999
+ f33f3a4fffde8eb341925a8d67360a3643c41311b22b1d8a8cfafe628840198d
+ b31031bc2dcb161db9c4cacbb17ab39cf421a0edfcff971fbcbdbe531573fcca
+ 735db0d120eb9301d03a04e1c52ba3e12a16e0984dd0dc59075926f668b4c332
+ 9da41870b442a47298aeb08fec8632f56f5a486109c4801fd0fa639948889b00
+ bb1101a47f423bc10e51de29e957ba8abb5cdb88d3a98d8ac4b39531dcadeab5"

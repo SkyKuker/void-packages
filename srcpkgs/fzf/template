@@ -1,7 +1,7 @@
 # Template file for 'fzf'
 pkgname=fzf
-version=0.54.3
-revision=2
+version=0.72.0
+revision=1
 build_style=go
 go_import_path="github.com/junegunn/fzf"
 go_ldflags="-X main.version=${version} -X main.revision="
@@ -12,7 +12,7 @@ license="MIT"
 homepage="https://github.com/junegunn/fzf"
 changelog="https://raw.githubusercontent.com/junegunn/fzf/master/CHANGELOG.md"
 distfiles="https://github.com/junegunn/fzf/archive/refs/tags/v${version}.tar.gz"
-checksum=6413f3916f8058b396820f9078b1336d94c72cbae39c593b1d16b83fcc4fdf74
+checksum=ca5ce083cec5187503ceb96d837c20d8efde85f03e62bba3a8890f8da526f2fc
 
 post_install() {
 	cd ${wrksrc}
@@ -27,6 +27,7 @@ post_install() {
 
 	vinstall shell/completion.bash 644 usr/share/fzf
 	vinstall shell/completion.zsh 644 usr/share/fzf
+	vinstall shell/completion.fish 644 usr/share/fzf
 	vinstall shell/key-bindings.zsh 644 usr/share/fzf
 	vinstall shell/key-bindings.bash 644 usr/share/fzf
 	vinstall shell/key-bindings.fish 644 usr/share/fzf

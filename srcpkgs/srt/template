@@ -1,6 +1,6 @@
 # Template file for 'srt'
 pkgname=srt
-version=1.5.3
+version=1.5.5
 revision=1
 build_style=cmake
 configure_args="
@@ -14,10 +14,9 @@ license="MPL-2.0"
 homepage="https://github.com/Haivision/srt"
 changelog="https://github.com/Haivision/srt/releases"
 distfiles="https://github.com/Haivision/srt/archive/refs/tags/v${version}.tar.gz"
-checksum=befaeb16f628c46387b898df02bc6fba84868e86a6f6d8294755375b9932d777
+checksum=c3518bc43a71b5289032395b2db4c3e09e73d78b54247d56c14553a503b491cf
 
 libsrt_package() {
-	depends="libsrt>=${version}_${revision}"
 	short_desc+=" - development files"
 	pkg_install() {
 		vmove "usr/lib/*.so.*"

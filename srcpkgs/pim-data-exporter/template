@@ -1,6 +1,6 @@
 # Template file for 'pim-data-exporter'
 pkgname=pim-data-exporter
-version=24.05.1
+version=26.04.1
 revision=1
 build_style=cmake
 configure_args="-DBUILD_TESTING=OFF -DKF6_HOST_TOOLING=/usr/lib/cmake
@@ -16,13 +16,14 @@ maintainer="John <me@johnnynator.dev>"
 license="GPL-2.0-or-later"
 homepage="https://kontact.kde.org/"
 distfiles="${KDE_SITE}/release-service/${version}/src/${pkgname}-${version}.tar.xz"
-checksum=e2f6f2ab54cd58fd55de960e7cb7721d8f2aae46277cac968021426c82ed26f9
+checksum=d0007d11ffb3bc020379abdd36e4c4e2418f9deb511c36db9891dc710a5b56b6
 
 if [ "$XBPS_WORDSIZE$XBPS_WORDSIZE" != "64$XBPS_TARGET_WORDSIZE" ]; then
 	broken="Qt6 WebEngine"
 fi
 
 do_check() {
+	cd build
 	broken="exportnotesjobinterfacetest"
 	broken+="|exportcalendarsjobinterfacetest"
 	broken+="|exportaddressbookjobinterfacetest"
@@ -31,5 +32,5 @@ do_check() {
 	broken+="|exportakregatorjobinterfacetest"
 	broken+="|exportmailjobinterfacetest"
 	broken+="|importmailjobinterfacetest"
-	ctest -e "($broken)"
+	ctest -E "($broken)"
 }

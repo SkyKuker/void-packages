@@ -1,7 +1,7 @@
 # Template file for 'kicad-doc'
 # XXX: keep in sync with kicad
 pkgname=kicad-doc
-version=8.0.4
+version=9.0.7
 revision=1
 build_wrksrc="${pkgname}-${version}"
 build_style=cmake
@@ -18,11 +18,11 @@ distfiles="https://gitlab.com/kicad/services/kicad-doc/-/archive/${version}/kica
  https://gitlab.com/kicad/libraries/kicad-symbols/-/archive/${version}/kicad-symbols-${version}.tar.gz
  https://gitlab.com/kicad/libraries/kicad-footprints/-/archive/${version}/kicad-footprints-${version}.tar.gz
  https://gitlab.com/kicad/libraries/kicad-packages3D/-/archive/${version}/kicad-packages3D-${version}.tar.gz"
-checksum="394624c47a7496d158df3d0aa409c7aeb3c2afb0d54f43602ba4e3e1be5ccd2b
- f25b4fd97a684a65a82595f760e4b85821c775268edd405472cd22b32fb2d824
- 50ed5b063a9b1012c7fc0d30097a730a5bf5ad5fb50bb738769c4ea3d7a26576
- 532d0dea39af133b9acf1fe5ff892c0d40844c9ea8e46288547f066cc4191335
- 9c6e5f9142121c42197db99ba9850a604fd6d42f024e0e38e8ff7de3a7b9d564"
+checksum="0e7acb2dec9d2c9e5382cf0c0ab6729a2b35c41f3cb002cf7e816c0788e43bd6
+ f9ecb4c65da3f9e55742828748870a99e0935718dac85ab7afea0a49727f5070
+ d20e968cfa605d42bd3698597b7ed1e41fa5da59ad39ef01806df812b9f2061a
+ da7fec2a4b8f146d5f9a5679ce7b9de6e4beac2961363c36df9ac0c2d7f4156b
+ 35822d59739f72ae9b2ab55d7b63cfe43941112b8e753105e65502c1457c604c"
 
 # none of these packages contain ELFs, but do contain a bunch of files,
 # so skip stripping and elf_in_usrshare lint to speed things up significantly
@@ -98,7 +98,8 @@ kicad-templates_package() {
 
 kicad-library_package() {
 	short_desc="${short_desc/documentation/all libraries}"
-	depends="kicad-footprints>=${version}_${revision} kicad-packages3D>=${version}_${revision}
-	 kicad-symbols>=${version}_${revision} kicad-templates>=${version}_${revision}"
-	build_style="meta"
+	depends="kicad>=${version} kicad-footprints>=${version}_${revision}
+	 kicad-packages3D>=${version}_${revision} kicad-symbols>=${version}_${revision}
+	 kicad-templates>=${version}_${revision}"
+	metapackage=yes
 }

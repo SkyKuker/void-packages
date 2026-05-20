@@ -1,6 +1,6 @@
 # Template file for 'flatpak-kcm'
 pkgname=flatpak-kcm
-version=6.1.4
+version=6.6.3
 revision=1
 build_style=cmake
 configure_args="-DBUILD_TESTING=OFF -DKF6_HOST_TOOLING=/usr/lib/cmake
@@ -8,10 +8,12 @@ configure_args="-DBUILD_TESTING=OFF -DKF6_HOST_TOOLING=/usr/lib/cmake
 hostmakedepends="extra-cmake-modules pkg-config qt6-base gettext
  kf6-kconfig kf6-kcmutils kf6-kpackage"
 makedepends="flatpak-devel kf6-kcmutils-devel kf6-kdeclarative-devel
+ qt6-svg-devel qt6-declarative-devel kf6-kcoreaddons-devel
+ kf6-kservice-devel
  kf6-ki18n-devel kf6-kconfig-devel kf6-kitemmodels-devel polkit-devel"
 short_desc="KDE Config Module for Flatpak Permissions"
 maintainer="John <me@johnnynator.dev>"
 license="GPL-2.0-or-later, LGPL-2.1-or-later"
 homepage="https://invent.kde.org/plasma/flatpak-kcm"
 distfiles="${KDE_SITE}/plasma/${version}/${pkgname}-${version}.tar.xz"
-checksum=e41b77f1ec30b8b2240cb09003410e601dacdd592122e08535e5c5b15782be12
+checksum=946bb718adae43a5ac7598199eda087a74dcec4cc8d78ecc45aabad2c16a6189

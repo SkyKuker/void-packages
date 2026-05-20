@@ -1,19 +1,19 @@
 # Template file for 'kf6-krunner'
 pkgname=kf6-krunner
-version=6.5.0
+version=6.25.0
 revision=1
 build_style=cmake
 hostmakedepends="extra-cmake-modules qt6-tools qt6-base
- gettext"
+ kf6-kconfig gettext"
 makedepends="kf6-kconfig-devel kf6-kcoreaddons-devel kf6-ki18n-devel
- kf6-kitemmodels-devel"
+ kf6-kitemmodels-devel kf6-kwindowsystem-devel"
 checkdepends="dbus"
 short_desc="Framework for providing different actions given a string query"
 maintainer="John <me@johnnynator.dev>"
 license="LGPL-2.1-or-later"
 homepage="https://invent.kde.org/frameworks/krunner"
 distfiles="${KDE_SITE}/frameworks/${version%.*}/${pkgname#kf6-}-${version}.tar.xz"
-checksum=5674afef23fe6747aaa8b06c405a53a4e40f77ba24535d2080d512602b036030
+checksum=a2cf0c9ae296868250b15b8446d657063a95c70d9d182b007814fb59efa50419
 
 do_check() {
 	cd build

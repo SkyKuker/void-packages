@@ -1,16 +1,16 @@
 # Template file for 'schismtracker'
 pkgname=schismtracker
-version=20240630
+version=20251014
 revision=1
 build_style=gnu-configure
-hostmakedepends="pkg-config autoconf-archive automake SDL2-devel python3 git libltdl-devel libflac-devel"
-makedepends="SDL2-devel"
+hostmakedepends="pkg-config autoconf-archive automake SDL2-devel python3 git"
+makedepends="SDL2-devel libutf8proc-devel"
 short_desc="Sample-based music composition tool"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="GPL-2.0-or-later"
 homepage="https://schismtracker.org"
 distfiles="https://github.com/schismtracker/schismtracker/archive/${version}.tar.gz"
-checksum=55822248685eb6f3d99f95536a93969198eae92dda41cbde7f39fa1384bc758a
+checksum=84e9977770a131f3bbc699c2d6cae8b3471e44a4ae1e62024f697caa6bf19d96
 
 pre_configure() {
 	autoreconf -fi

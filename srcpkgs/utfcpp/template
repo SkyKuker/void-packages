@@ -1,0 +1,16 @@
+# Template file for 'utfcpp'
+pkgname=utfcpp
+version=4.1.0
+revision=1
+build_style=cmake
+configure_args="-DBUILD_SHARED_LIBS=ON"
+short_desc="Generic library that handles UTF-8 encoded strings"
+maintainer="Mateusz Sylwestrzak <slymattz@gmail.com>"
+license="BSL-1.0"
+homepage="https://github.com/nemtrif/utfcpp"
+distfiles="https://github.com/nemtrif/utfcpp/archive/v${version}.tar.gz"
+checksum=9a45cbeefacf512879971eaf57fe52133b73a0152d5354f3adeaf8d103cff0f3
+
+post_install() {
+	vlicense LICENSE
+}

@@ -1,10 +1,10 @@
 # Template file for 'kglobalacceld'
 pkgname=kglobalacceld
-version=6.1.4
+version=6.6.3
 revision=1
 build_style=cmake
 configure_args="-DKDE_INSTALL_QTPLUGINDIR=lib/qt6/plugins"
-hostmakedepends="extra-cmake-modules qt6-base qt6-tools"
+hostmakedepends="extra-cmake-modules qt6-base qt6-tools kf6-kconfig"
 makedepends="kf6-kglobalaccel-devel kf6-kconfig-devel kf6-kcrash-devel
  kf6-kdbusaddons-devel kf6-kwindowsystem-devel kf6-kservice-devel
  kf6-kio-devel qt6-base-private-devel"
@@ -13,7 +13,7 @@ maintainer="John <me@johnnynator.dev>"
 license="GPL-3.0-or-later"
 homepage="https://invent.kde.org/plasma/kglobalacceld"
 distfiles="${KDE_SITE}/plasma/${version}/${pkgname}-${version}.tar.xz"
-checksum=6cb493bea3316ac916e87f5602299a97f1f02fdc01669a52ea25223a6085ada8
+checksum=bcb5d43146df016fe568401912538de8c70e01c4e6da78740e6f2181a8b29ea7
 
 do_check() {
 	cd build
@@ -31,7 +31,7 @@ kglobalacceld-devel_package() {
 }
 
 khotkeys_package() {
-	build_style=meta
+	metapackage=yes
 	depends="kglobalacceld"
 	short_desc+=" - transition"
 }

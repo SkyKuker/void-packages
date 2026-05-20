@@ -1,6 +1,6 @@
 # Template file for 'openssl'
 pkgname=openssl
-version=3.3.1
+version=3.6.2
 revision=1
 bootstrap=yes
 build_style=configure
@@ -13,11 +13,11 @@ make_build_args='MAKEDEPPROG="$(CC)'
 make_check_target=test
 make_install_args="MANSUFFIX=ssl"
 short_desc="Toolkit for Secure Sockets Layer and Transport Layer Security"
-maintainer="John <me@johnnynator.dev>"
+maintainer="classabbyamp <void@placeviolette.net>"
 license="Apache-2.0"
 homepage="https://openssl-library.org"
 distfiles="https://github.com/openssl/openssl/releases/download/openssl-${version}/openssl-${version}.tar.gz"
-checksum=777cd596284c883375a2a7a11bf5d2786fc5413255efab20c50d6ffe6d020b7e
+checksum=aaf51a1fe064384f811daeaeb4ec4dce7340ec8bd893027eee676af31e83a04f
 conf_files="/etc/ssl/openssl.cnf"
 replaces="libressl>=0"
 
